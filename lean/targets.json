@@ -24,6 +24,30 @@
           "value": "块长度的回文性刻画了相邻正约数的乘法间隙在约数表中的对称性。"
         }
       },
+      "review": {
+        "boundary_cases": "The n = 1 row contains just the part 1. Equality in the factor-two test stays within a block. The outer ends of the divisor list require only their existing neighbors.",
+        "correspondence": {
+          "conclusion": "The three target conjuncts express list palindromicity, sum equal to the number of divisors, and strictly positive lengths for all members of the row.",
+          "correspondence": "The source’s one-based reflected block indices express equality with the reversed list. Its divisor-count notation A000005(n) is n.divisors.card in Lean.",
+          "definitions": "The first coordinates of the ordered divisor pairs give the increasing divisor list. The splitter groups adjacent entries with b ≤ 2 * a, and List.length gives each group size.",
+          "hypotheses": "The universal statement assumes only that n is positive. Maximal contiguity and the factor-two rule define the row used in the target.",
+          "reviewer": "site-review-RDWgpKttakJolnToNcRx5yLzqn753Kiyz8EeioE0y88",
+          "scope": "This target states Conjecture 1 in full for positive n. The formula in Conjecture 2 and the reported A384149 row-count conjecture have separate conclusions.",
+          "source_statement": "OEIS A384222 revision #138 gives positive row indices in the name field and states in Conjecture 1 that each row is a palindromic composition of A000005(n)."
+        },
+        "dependencies": "The target imports Mathlib’s divisor and list-splitting modules. The proof citation uses the fixed TrureTuring row_palindrome and row_sum, and Mathlib’s nonempty-block and length-positivity lemmas.",
+        "domains": "The row index, divisor values and lengths are natural numbers. Row indices are positive, and comparisons range over consecutive positive divisors.",
+        "evidence": {
+          "audit_sha256": "f6bddbfb1c2dc63cd516df759c2c86ea8850bc90e5149836f6518497290d36a5",
+          "owner_pull_request": 1,
+          "proposal_sha256": "82ba6796e86380dc854456a2f00702040bb9ecc2bd147696bf999c1c8fdd7ba8"
+        },
+        "nonvacuity": "Every positive n has at least the divisor 1, so the ordered divisor list and the sequence of its maximal blocks have an entry.",
+        "preparer": "site-publication-a1f6aa17772a7493200b00a8f916c3411169e41e",
+        "reviewer": "site-review-RDWgpKttakJolnToNcRx5yLzqn753Kiyz8EeioE0y88",
+        "source_sha256": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b",
+        "target_digest": "3f469f69e0645a4207885af4af61b3a50d125b2563649eca2155489a3abc1c1c"
+      },
       "source": {
         "authors": [
           "Omar E. Pol"
@@ -34,7 +58,7 @@
         "revision": "a1f6aa17772a7493200b00a8f916c3411169e41e",
         "sha256": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "3f469f69e0645a4207885af4af61b3a50d125b2563649eca2155489a3abc1c1c"
     }
   }
