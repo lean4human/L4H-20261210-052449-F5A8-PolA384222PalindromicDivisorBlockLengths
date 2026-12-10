@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The first row n = 1 is included, and the natural number zero is excluded by the explicit hypothesis.",
+      "clause": "positive-index",
+      "conclusion": "For each positive index the implication requires the palindrome, divisor-count sum and positivity of all parts.",
+      "definitions": "A positive integer row index is represented by a natural number satisfying the displayed strict lower bound.",
+      "dependencies": "The natural-number type and the strict comparison express the row domain directly in the target.",
+      "hypotheses": "The sole restriction on the row index is positivity, exactly as n >= 1 in the OEIS name field.",
+      "nonvacuity": "The source lists row 1 as the single part 1, so the premise has an explicit instance.",
+      "quantifiers": "The universal quantifier ranges over every natural number with a proof that zero is strictly smaller.",
+      "scope_and_credit": "This universal domain belongs to Pol’s Conjecture 1 in revision #138 and includes every positive row.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, the list has one entry and its least and greatest divisors coincide.",
+      "clause": "ordered-divisors",
+      "conclusion": "The first-coordinate list supplies the input to the block partition, and its size is n.divisors.card.",
+      "definitions": "The increasing first coordinates of natural divisor pairs give the ordered positive divisors. Their count is tau(n).",
+      "dependencies": "The fixed module connects the list to n.divisors via divisor_list_finset and cites Mathlib’s strict sorting result.",
+      "hypotheses": "Positivity of n makes the divisor list start with 1 and end with n, as in Pol’s defining comment.",
+      "nonvacuity": "The divisor 1 exists for every positive n, so the splitter receives a nonempty input.",
+      "quantifiers": "For each positive n, every positive divisor occurs once in the increasing list used to form its row.",
+      "scope_and_credit": "The divisor ordering comes from Pol’s defining comments. The encoding uses the Mathlib divisor enumeration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equality b = 2 * a stays within a block. The first and last divisors need only their existing neighbors.",
+      "clause": "strict-cuts",
+      "conclusion": "The entries stay together when b is at most twice a. A cut occurs precisely when b is greater than twice a.",
+      "definitions": "The predicate takes the preceding divisor as a and the following divisor as b in the splitBy call.",
+      "dependencies": "List.splitBy keeps neighboring entries linked by the supplied Boolean decision and partitions at failures.",
+      "hypotheses": "The construction examines adjacent entries of the increasing divisor list for each positive row index.",
+      "nonvacuity": "The displayed rows for n = 2 and n = 3 show a retained adjacent pair and a strict cut, respectively.",
+      "quantifiers": "The test applies to every pair of successive divisors in the ordered list of the given positive integer.",
+      "scope_and_credit": "The inequalities in Pol’s October 18 definition fix both the strict cut and the weak within-block test.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton block has no internal comparison. An endpoint of the divisor list needs no outside test.",
+      "clause": "maximal-blocks",
+      "conclusion": "Each run belongs to the unique partition that retains all passing adjacent pairs and cuts at every failure.",
+      "definitions": "The target splits the sorted divisor list into consecutive runs of the weak factor-two predicate.",
+      "dependencies": "The contiguous partition and its maximal runs come from Mathlib’s List.splitBy with the displayed decision.",
+      "hypotheses": "The input consists of all positive divisors of the row index, with contiguity taken in that list.",
+      "nonvacuity": "The one-entry divisor list for n = 1 yields one maximal singleton block, as the source example records.",
+      "quantifiers": "Every block has all of its adjacent pairs tested, with maximality at either end that has a neighbor.",
+      "scope_and_credit": "Pol’s October 18 comment specifies the internal inequalities and the maximality conditions at both ends.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For a singleton block, its mapped length is 1. A row with just one block has just one part.",
+      "clause": "row-lengths",
+      "conclusion": "Mapping length retains the block order and gives exactly the row of lengths described by the source.",
+      "definitions": "The frozen row maps List.length over the splitBy output, so a part counts divisors within its block.",
+      "dependencies": "The row uses List.length and the order-preserving list map after the Mathlib splitter.",
+      "hypotheses": "The blocks come from the ordered positive divisors of the same n and the factor-two adjacency rule.",
+      "nonvacuity": "Every positive n has at least the divisor 1, so at least one block supplies a length in the row.",
+      "quantifiers": "Each existing block in the sequence contributes exactly one entry at its position in the row.",
+      "scope_and_credit": "The OEIS name field and Pol’s concluding definition identify the row entries as lengths of the blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Singleton blocks give parts equal to 1. Repeated part values satisfy the same positivity requirement.",
+      "clause": "positive-parts",
+      "conclusion": "The third conjunct requires every part of the composition to be a strictly positive natural number.",
+      "definitions": "The variable k in the Lean membership quantifier is a part value arising as the length of a divisor block.",
+      "dependencies": "The citation wrapper uses List.ne_nil_of_mem_splitBy and List.length_pos_iff for every mapped block.",
+      "hypotheses": "The tested values come from the split of the strictly increasing positive divisor list for the chosen n.",
+      "nonvacuity": "For positive n the divisor list contains 1, and the first source example shows a positive singleton part.",
+      "quantifiers": "Every member of the row must be positive, equivalently the entry at each valid block index.",
+      "scope_and_credit": "Nonempty blocks in Pol’s partition give the positive parts required by the phrase palindromic composition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For n = 1, the sum of the single part is 1. The same equation covers every number of blocks.",
+      "clause": "divisor-count-sum",
+      "conclusion": "The second conjunct equates the total of the block lengths with the number of positive divisors of n.",
+      "definitions": "The displayed t is the cardinality of the positive divisors. The Lean sum is addition of natural-number parts.",
+      "dependencies": "The fixed row_sum uses flatten_splitBy and the correspondence between the ordered list and n.divisors.",
+      "hypotheses": "The blocks partition all positive divisors of the chosen n in their original order.",
+      "nonvacuity": "For a positive index the divisor 1 is present, ensuring that the count and the required total are positive.",
+      "quantifiers": "For each positive n, the sum runs over all blocks of that row, each contributing its one length.",
+      "scope_and_credit": "Rungta’s Conjecture 1 proof explicitly identifies the total as A000005(n), and the cross-reference repeats it.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A single block is its own mirror, and an odd number of blocks gives a fixed middle position.",
+      "clause": "palindrome",
+      "conclusion": "Equality with the reversed list is equivalent to equality at all reflected positions as stated.",
+      "definitions": "Lean list reversal pairs each part position with its reflected position in the same ordered row.",
+      "dependencies": "The fixed row_palindrome proves the required reverse equality using the same block rule and divisor list.",
+      "hypotheses": "The condition applies to the row of maximal factor-two divisor blocks at every positive index n.",
+      "nonvacuity": "The source lists a single part for n = 1 and two parts for n = 3, both within the quantified domain.",
+      "quantifiers": "Each actual one-based block index j, from 1 through m inclusive, is paired with m + 1 − j.",
+      "scope_and_credit": "Pol proposed Conjecture 1. Rungta proves its reflected-index equality and the fixed Lean theorem asserts the same symmetry.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "82ba6796e86380dc854456a2f00702040bb9ecc2bd147696bf999c1c8fdd7ba8",
+  "repository": "lean4human/L4H-20261210-052449-F5A8-PolA384222PalindromicDivisorBlockLengths",
+  "reviewer_operation": "site-review-RDWgpKttakJolnToNcRx5yLzqn753Kiyz8EeioE0y88",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The name field and Pol’s defining comments fix the positive domain, ordered divisor list, maximal contiguous blocks and their ordered lengths. The frozen README states each of these features and unpacks Conjecture 1 as positivity of all parts, total divisor count and symmetry at all reflected indices. The anchored Lean fragments express each part through the shared row definition and the three conjuncts. Rungta’s written proof in the same revision establishes the full statement for positive n. Conjecture 2 and the reported A384149 row-count conjecture have independent conclusions.",
+  "source_digest": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b",
+  "target_id": "proposition"
+}

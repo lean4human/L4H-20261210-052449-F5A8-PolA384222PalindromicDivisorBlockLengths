@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each positive integer $n$",
+      "id": "positive-index",
+      "lean_fragment": "∀ n : ℕ, 0 < n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "list its positive divisors in increasing order as $1=d_1<\\cdots<d_t=n$, where $t=\\tau(n)=\\mathrm{A000005}(n)$.",
+      "id": "ordered-divisors",
+      "lean_fragment": "n.divisorsAntidiagonalList.map Prod.fst",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Cut the list between $d_i$ and $d_{i+1}$ exactly when $d_{i+1}>2d_i$.",
+      "id": "strict-cuts",
+      "lean_fragment": "fun a b => decide (b ≤ 2 * a)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A $2$-dense block is a contiguous sublist of the ordered positive divisors in which every adjacent pair satisfies $d_{i+1}\\le 2d_i$. The blocks are maximal for this property.",
+      "id": "maximal-blocks",
+      "lean_fragment": ".splitBy\n    (fun a b => decide (b ≤ 2 * a))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $(\\ell_1,\\ldots,\\ell_m)$ for the lengths of the resulting blocks in order.",
+      "id": "row-lengths",
+      "lean_fragment": ".map List.length",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Each $\\ell_j$ is positive",
+      "id": "positive-parts",
+      "lean_fragment": "(∀ k ∈ a384222Row n, 0 < k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\sum_{j=1}^m\\ell_j=t$",
+      "id": "divisor-count-sum",
+      "lean_fragment": "(a384222Row n).sum = n.divisors.card",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$\\ell_j=\\ell_{m+1-j}$ for $1\\le j\\le m$.",
+      "id": "palindrome",
+      "lean_fragment": "(a384222Row n).reverse = a384222Row n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-a1f6aa17772a7493200b00a8f916c3411169e41e",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition formalizes Conjecture 1 for every positive row. It gives equality with the reversed row, the divisor-count total and positivity of all block lengths.",
+      "credit": "Omar E. Pol is credited for A384222 and Conjecture 1. Hriday Rungta supplied the written proof in the 20 October 2026 comment. The fixed TrureTuring module contains the formal palindrome and row-sum theorems.",
+      "motivation": "Consecutive divisor gaps determine the maximal blocks linked by a factor of at most two. The row records how those gaps distribute the positive divisors among blocks.",
+      "statement": "For each positive integer $n$, list its positive divisors in increasing order as $1=d_1<\\cdots<d_t=n$, where $t=\\tau(n)=\\mathrm{A000005}(n)$. Cut the list between $d_i$ and $d_{i+1}$ exactly when $d_{i+1}>2d_i$. Write $(\\ell_1,\\ldots,\\ell_m)$ for the lengths of the resulting blocks in order. Show that this list is a palindromic composition of $t$. Each $\\ell_j$ is positive, $\\sum_{j=1}^m\\ell_j=t$, and $\\ell_j=\\ell_{m+1-j}$ for $1\\le j\\le m$.",
+      "title": "Pol’s OEIS A384222 Conjecture 1 on palindromic divisor-block lengths"
+    },
+    "zh": {
+      "contribution": "冻结命题涵盖猜想 1 的所有正整数行，分别要求该行等于逆序、各项之和等于正约数个数，以及每个块长度为正。",
+      "credit": "A384222 及猜想 1 归于 Omar E. Pol。Hriday Rungta 在 2026 年 10 月 20 日的评注中给出书面证明。固定的 TrureTuring 模块形式化了回文性及行和。",
+      "motivation": "按相邻正约数的倍数间隙切分列表，得到极大 2-稠密块。逐块记录长度可以描述这些间隙如何将正约数分布到各块。",
+      "statement": "对每个正整数 $n$，将它的所有正约数按递增顺序写为 $1=d_1<\\cdots<d_t=n$，其中 $t=\\tau(n)=\\mathrm{A000005}(n)$。当且仅当 $d_{i+1}>2d_i$ 时，在 $d_i$ 和 $d_{i+1}$ 之间切开。设所得各块的长度依次为 $(\\ell_1,\\ldots,\\ell_m)$。证明这个长度列表是 $t$ 的回文有序分拆。也就是说，每个 $\\ell_j$ 都为正，$\\sum_{j=1}^m\\ell_j=t$，且对 $1\\le j\\le m$ 有 $\\ell_j=\\ell_{m+1-j}$。",
+      "title": "Pol 的 OEIS A384222 猜想 1（约数块长度的回文性）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-052449-F5A8-PolA384222PalindromicDivisorBlockLengths",
+  "review_scope": {
+    "boundary_cases": "The n = 1 row contains just the part 1. Equality in the factor-two test stays within a block. The outer ends of the divisor list require only their existing neighbors.",
+    "correspondence": {
+      "conclusion": "The three target conjuncts express list palindromicity, sum equal to the number of divisors, and strictly positive lengths for all members of the row.",
+      "correspondence": "The source’s one-based reflected block indices express equality with the reversed list. Its divisor-count notation A000005(n) is n.divisors.card in Lean.",
+      "definitions": "The first coordinates of the ordered divisor pairs give the increasing divisor list. The splitter groups adjacent entries with b ≤ 2 * a, and List.length gives each group size.",
+      "hypotheses": "The universal statement assumes only that n is positive. Maximal contiguity and the factor-two rule define the row used in the target.",
+      "reviewer": "site-review-RDWgpKttakJolnToNcRx5yLzqn753Kiyz8EeioE0y88",
+      "scope": "This target states Conjecture 1 in full for positive n. The formula in Conjecture 2 and the reported A384149 row-count conjecture have separate conclusions.",
+      "source_statement": "OEIS A384222 revision #138 gives positive row indices in the name field and states in Conjecture 1 that each row is a palindromic composition of A000005(n)."
+    },
+    "dependencies": "The target imports Mathlib’s divisor and list-splitting modules. The proof citation uses the fixed TrureTuring row_palindrome and row_sum, and Mathlib’s nonempty-block and length-positivity lemmas.",
+    "domains": "The row index, divisor values and lengths are natural numbers. Row indices are positive, and comparisons range over consecutive positive divisors.",
+    "nonvacuity": "Every positive n has at least the divisor 1, so the ordered divisor list and the sequence of its maximal blocks have an entry.",
+    "preparer": "site-publication-a1f6aa17772a7493200b00a8f916c3411169e41e",
+    "reviewer": "site-review-RDWgpKttakJolnToNcRx5yLzqn753Kiyz8EeioE0y88",
+    "source_sha256": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b",
+    "target_digest": "3f469f69e0645a4207885af4af61b3a50d125b2563649eca2155489a3abc1c1c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Omar E. Pol"
+    ],
+    "locator": "OEIS A384222, revision #138 (29 October 2026), %C, Conjecture 1 and Pol’s definition of maximal 2-dense sublists (18 October 2026). The %N field gives the positive row indices and the meaning of each entry.",
+    "path": "README.md",
+    "prior_credit": "Omar E. Pol posed Conjecture 1 in OEIS A384222. Hriday Rungta’s 20 October 2026 comment in revision #138 proves it for all positive row indices using the order-reversing divisor involution. The fixed TrureTuring module formalizes the palindrome and the row sum as row_palindrome and row_sum.",
+    "revision": "a1f6aa17772a7493200b00a8f916c3411169e41e",
+    "sha256": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b"
+  },
+  "source_digest": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b",
+  "sources": {
+    "README.md": {
+      "sha256": "1ee3f6d450d89ea9a4547384d6ad6d0ed43ddff5e1b76640cbfda1a67793c09b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib.NumberTheory.Divisors\nimport Mathlib.Data.List.SplitBy\n\n/-- The lengths of the maximal runs of positive divisors with adjacent ratio at most two. -/\ndef a384222Row (n : ℕ) : List ℕ :=\n  ((n.divisorsAntidiagonalList.map Prod.fst).splitBy\n    (fun a b => decide (b ≤ 2 * a))).map List.length\n\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 0 < n →\n    (a384222Row n).reverse = a384222Row n ∧\n    (a384222Row n).sum = n.divisors.card ∧\n    (∀ k ∈ a384222Row n, 0 < k)\n",
+    "state": "preparing",
+    "target_digest": "3f469f69e0645a4207885af4af61b3a50d125b2563649eca2155489a3abc1c1c"
+  },
+  "target_id": "proposition"
+}
